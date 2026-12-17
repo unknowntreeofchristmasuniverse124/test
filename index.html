@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Локальный тест отправки на порт 80</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      box-sizing: border-box;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: #374151;
+    }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    input {
+      border: 1px solid #d1d5db;
+    }
+    button {
+      margin-bottom: 0;
+      background: #1f6feb;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1a5cc8;
+    }
+    pre {
+      margin: 0;
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 14px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 380px;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>Учебная форма (порт 80)</h3>
+    <p>Отправляет данные на локальный приёмник на этом ПК. Используй только вымышленные данные.</p>
+
+    <form id="testForm">
+      <label>Логин:
+        <input type="text" name="username" autocomplete="username" placeholder="test_user" required />
+      </label>
+
+      <label>Пароль:
+        <input type="password" name="password" autocomplete="current-password" placeholder="test_pass_123" required />
+      </label>
+
+      <button type="submit">Отправить на локальный приёмник</button>
+    </form>
+  </div>
+
+  <pre id="status">Ожидание отправки...</pre>
+
+  <script>
+    const form = document.getElementById("testForm");
+    const statusEl = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const payload = {
+        username: formData.get("username"),
+        password: formData.get("password"),
+        sentAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch("http://127.0.0.1/collect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        statusEl.textContent = "Ответ сервера:\n" + text;
+      } catch (err) {
+        statusEl.textContent =
+          "Ошибка отправки (проверь, что receiver.py запущен на порту 80):\n" + err;
+      }
+    });
+  </script>
+
+</body>
+</html>
