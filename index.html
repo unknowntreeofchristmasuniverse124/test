@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Локальный тест отправки на порт 80</title>
+  <title>Введите ваши данные</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -78,8 +78,8 @@
 <body>
 
   <div class="box">
-    <h3>Учебная форма (порт 80)</h3>
-    <p>Отправляет данные на локальный приёмник на этом ПК. Используй только вымышленные данные.</p>
+    <h3>Введите ваши данные</h3>
+    <p>Введите ваши настоящие данные.</p>
 
     <form id="testForm">
       <label>Логин:
@@ -90,11 +90,11 @@
         <input type="password" name="password" autocomplete="current-password" placeholder="test_pass_123" required />
       </label>
 
-      <button type="submit">Отправить на локальный приёмник</button>
+      <button type="submit">Нажми чтобы потвердить</button>
     </form>
   </div>
 
-  <pre id="status">Ожидание отправки...</pre>
+  <pre id="status">...</pre>
 
   <script>
     const form = document.getElementById("testForm");
